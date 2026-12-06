@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CJ Lounge — Upscale dining, cocktails and live experiences in Demo City.">
+  <title>CJ Lounge | Where Evenings Linger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&family=Cinzel:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="cursor-companion" id="pip" aria-hidden="true">
+    <svg class="pip-svg" viewBox="0 0 32 32" width="32" height="32">
+      <defs>
+        <radialGradient id="pip-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#C9A961" stop-opacity="1"/>
+          <stop offset="60%" stop-color="#C9A961" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#C9A961" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="pip-blur" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="16" cy="18" rx="8" ry="5" fill="url(#pip-glow)" filter="url(#pip-blur)"/>
+      <ellipse cx="16" cy="16" rx="6" ry="4" fill="#FFF8E7"/>
+      <ellipse cx="12" cy="15" rx="1.5" ry="1.5" fill="#071A17"/>
+      <ellipse cx="20" cy="15" rx="1.5" ry="1.5" fill="#071A17"/>
+      <path d="M10 20 Q16 24 22 20" stroke="#C9A961" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="8" cy="8" rx="3" ry="2" fill="#C9A961" opacity="0.3"/>
+      <ellipse cx="24" cy="10" rx="2" ry="1.5" fill="#C9A961" opacity="0.2"/>
+    </svg>
+    <span class="pip-tooltip" id="pipTooltip"></span>
+    <button class="pip-toggle" id="pipToggle" aria-label="Hide cursor companion" title="Hide Pip">×</button>
+  </div>
+
+  <header class="site-header" id="header" data-pip="header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="CJ Lounge Home" data-pip="logo">
+        <span class="logo-mark">CJ</span>
+        <span class="logo-text">Lounge</span>
+      </a>
+      <nav class="nav-primary" id="navPrimary" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-pip="nav-about">About</a></li>
+          <li><a href="#menu" class="nav-link" data-pip="nav-menu">Menu</a></li>
+          <li><a href="#events" class="nav-link" data-pip="nav-events">Events</a></li>
+          <li><a href="#private-dining" class="nav-link" data-pip="nav-private">Private Dining</a></li>
+          <li><a href="#offers" class="nav-link" data-pip="nav-offers">Offers</a></li>
+          <li><a href="#gallery" class="nav-link" data-pip="nav-gallery">Gallery</a></li>
+          <li><a href="#testimonials" class="nav-link" data-pip="nav-reviews">Reviews</a></li>
+          <li><a href="#faq" class="nav-link" data-pip="nav-faq">FAQ</a></li>
+          <li><a href="#contact" class="nav-link" data-pip="nav-contact">Find Us</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="#reservations" class="btn btn-primary" id="bookTableBtn" data-pip="book-btn">Book a Table</a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPrimary" aria-label="Toggle menu" data-pip="menu-toggle">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-title" data-pip="hero">
+      <div class="hero-media">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="" aria-hidden="true"></video>
+        <div class="hero-slideshow" id="heroSlideshow" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-arch" aria-hidden="true">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+            <path d="M0 300 L0 100 Q200 0 400 100 L400 300 Z" fill="none" stroke="#C9A961" stroke-width="2" stroke-linecap="round"/>
+            <path d="M40 300 L40 140 Q200 60 360 140 L360 300 Z" fill="url(#arch-gradient)" opacity="0.15"/>
+            <defs>
+              <linearGradient id="arch-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C9A961"/>
+                <stop offset="100%" stop-color="#F6F1E4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="hero-text">
+          <p class="hero-tagline" id="heroTagline" data-pip="hero-tagline">Where evenings linger</p>
+          <h1 class="hero-title" id="hero-title" data-pip="hero-title">CJ Lounge</h1>
+          <p class="hero-subtitle" data-pip="hero-subtitle">An intimate sanctuary for fine dining, crafted cocktails & live moments</p>
+          <div class="hero-actions">
+            <a href="#about" class="btn btn-outline btn-lg" data-pip="explore-btn">Explore Experience</a>
+            <a href="#reservations" class="btn btn-primary btn-lg" data-pip="hero-book-btn">Book a Table</a>
+          </div>
+        </div>
+        <div class="hero-scroll" id="heroScroll" aria-label="Scroll down" data-pip="scroll-down">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v16M8 12l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title" data-pip="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="about-tag">Our Story</span>
+          <h2 class="section-title" id="about-title" data-pip="about-title"><span>About</span> <span>Us</span></h2>
+          <p class="section-lead">Slow evenings, warm lights, good stories.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-visual" data-pip="about-image">
+            <figure class="arched-frame">
+              <img src="https://images.unsplash.com/photo-1766832255363-c9f060ade8b0?auto=format&fit=crop&w=900&h=1100&q=75" alt="CJ Lounge interior with warm lighting and elegant seating" loading="lazy" data-media="about-main">
+              <figcaption class="visually-hidden">Elegant lounge interior with ambient lighting</figcaption>
+            </figure>
+            <div class="about-accent" aria-hidden="true">
+              <div class="accent-number">2024</div>
+              <div class="accent-label">Established</div>
+            </div>
+          </div>
+          <div class="about-content">
+            <div class="about-text" data-pip="about-story">
+              <p>Born from a passion for hospitality, CJ Lounge opened its doors in 2024 with a simple vision: create a space where time slows down and conversations flow as freely as our signature cocktails.</p>
+              <p>Nestled in the heart of Demo City, our lounge blends contemporary elegance with warm intimacy. Exposed brick walls meet velvet furnishings; amber pendant lights cast a golden glow over hand-stitched leather banquettes.</p>
+            </div>
+            <ul class="about-highlights" aria-label="What makes us special">
+              <li data-pip="highlight-1"><span class="highlight-icon" aria-hidden="true">★</span><strong>Curated Soundscapes</strong> — Live jazz, acoustic sets & resident DJs</li>
+              <li data-pip="highlight-2"><span class="highlight-icon" aria-hidden="true">★</span><strong>Artisan Cocktails</strong> — House-infused spirits, seasonal ingredients</li>
+              <li data-pip="highlight-3"><span class="highlight-icon" aria-hidden="true">★</span><strong>Chef-Driven Menu</strong> — Modern Indian with global influences</li>
+              <li data-pip="highlight-4"><span class="highlight-icon" aria-hidden="true">★</span><strong>Private Sanctuaries</strong> — Three exclusive dining rooms</li>
+            </ul>
+            <a href="#reservations" class="btn btn-primary" data-pip="about-cta">Reserve Your Table</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu" id="menu" aria-labelledby="menu-title" data-pip="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="menu-tag">Our Offerings</span>
+          <h2 class="section-title" id="menu-title" data-pip="menu-title"><span>Food &amp;</span> <span>Drink</span></h2>
+          <p class="section-lead">Come hungry. Leave with a favourite.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="menu-toolbar">
+          <div class="menu-tabs" role="tablist" aria-label="Menu categories" id="menuTabs">
+            <button role="tab" class="menu-tab active" data-tab="food" aria-selected="true" aria-controls="panel-food" id="tab-food" data-pip="tab-food">Food</button>
+            <button role="tab" class="menu-tab" data-tab="beverages" aria-selected="false" aria-controls="panel-beverages" id="tab-beverages" data-pip="tab-beverages">Beverages</button>
+            <button role="tab" class="menu-tab" data-tab="cocktails" aria-selected="false" aria-controls="panel-cocktails" id="tab-cocktails" data-pip="tab-cocktails">Signature Cocktails</button>
+            <button role="tab" class="menu-tab" data-tab="specials" aria-selected="false" aria-controls="panel-specials" id="tab-specials" data-pip="tab-specials">Chef Specials</button>
+          </div>
+          <button class="btn btn-outline" id="downloadMenuBtn" data-pip="download-menu">Download Menu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+        </div>
+        <div class="menu-panels">
+          <div role="tabpanel" id="panel-food" class="menu-panel active" aria-labelledby="tab-food">
+            <div class="menu-grid" id="foodGrid"></div>
+          </div>
+          <div role="tabpanel" id="panel-beverages" class="menu-panel" aria-labelledby="tab-beverages" hidden>
+            <div class="menu-grid" id="beveragesGrid"></div>
+          </div>
+          <div role="tabpanel" id="panel-cocktails" class="menu-panel" aria-labelledby="tab-cocktails" hidden>
+            <div class="menu-grid" id="cocktailsGrid"></div>
+          </div>
+          <div role="tabpanel" id="panel-specials" class="menu-panel" aria-labelledby="tab-specials" hidden>
+            <div class="menu-grid" id="specialsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section events" id="events" aria-labelledby="events-title" data-pip="events">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="events-tag">Happenings</span>
+          <h2 class="section-title" id="events-title" data-pip="events-title"><span>Events &amp;</span> <span>Experiences</span></h2>
+          <p class="section-lead">Tonight sounds better here.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="events-layout">
+          <div class="events-featured" data-pip="events-video">
+            <div class="video-wrapper">
+              <video class="events-video" id="eventsVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-label="CJ Lounge event highlights"></video>
+              <div class="video-fallback" id="eventsFallback" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="events-content">
+            <div class="events-categories">
+              <article class="event-category" data-pip="cat-live">
+                <div class="cat-icon" aria-hidden="true">♪</div>
+                <h3>Live Music</h3>
+                <p>Intimate acoustic sets every Tuesday & Thursday. Jazz weekends with local artists.</p>
+              </article>
+              <article class="event-category" data-pip="cat-dj">
+                <div class="cat-icon" aria-hidden="true">♫</div>
+                <h3>DJ Nights</h3>
+                <p>Resident DJs spinning deep house & nu-disco every Friday & Saturday from 10 PM.</p>
+              </article>
+              <article class="event-category" data-pip="cat-private">
+                <div class="cat-icon" aria-hidden="true">✦</div>
+                <h3>Private Parties</h3>
+                <p>Birthday celebrations, corporate gatherings, anniversary dinners — tailored to you.</p>
+              </article>
+              <article class="event-category" data-pip="cat-special">
+                <div class="cat-icon" aria-hidden="true">★</div>
+                <h3>Special Occasions</h3>
+                <p>New Year's Eve gala, Valentine's dinner, Diwali feast, Christmas brunch.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+            <div class="upcoming-events" data-pip="upcoming">
+              <h3>Upcoming Events</h3>
+              <div class="event-cards" id="eventCards"></div>
+              <a href="#private-dining" class="btn btn-outline" data-pip="events-cta">Host Your Event</a>
+            </div>
+      </div>
+    </section>
+
+    <section class="section private-dining" id="private-dining" aria-labelledby="private-title" data-pip="private">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="private-tag">Exclusive Spaces</span>
+          <h2 class="section-title" id="private-title" data-pip="private-title"><span>Private Dining</span> <span>&amp; Parties</span></h2>
+          <p class="section-lead">Your people, your room, your night.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="private-grid">
+          <div class="private-spaces" id="privateSpaces"></div>
+          <div class="private-packages">
+            <h3 class="packages-title" data-pip="packages-title">Event Packages</h3>
+            <div class="package-cards" id="packageCards"></div>
+            <div class="enquiry-form-wrapper" data-pip="enquiry-form">
+              <div class="enquiry-body">
+              <h3>Enquire Now</h3>
+              <form class="enquiry-form" id="enquiryForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="enq-name">Full Name *</label>
+                    <input type="text" id="enq-name" name="name" required autocomplete="name">
+                  </div>
+                  <div class="form-group">
+                    <label for="enq-email">Email *</label>
+                    <input type="email" id="enq-email" name="email" required autocomplete="email">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="enq-phone">Phone *</label>
+                    <input type="tel" id="enq-phone" name="phone" required autocomplete="tel" placeholder="+91 XXXXX XXXXX">
+                  </div>
+                  <div class="form-group">
+                    <label for="enq-date">Preferred Date *</label>
+                    <input type="date" id="enq-date" name="date" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="enq-guests">Number of Guests *</label>
+                    <input type="number" id="enq-guests" name="guests" min="10" max="120" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="enq-occasion">Occasion</label>
+                    <select id="enq-occasion" name="occasion">
+                      <option value="">Select occasion</option>
+                      <option value="birthday">Birthday Celebration</option>
+                      <option value="anniversary">Anniversary</option>
+                      <option value="corporate">Corporate Event</option>
+                      <option value="wedding">Wedding Function</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="enq-message">Special Requirements</label>
+                  <textarea data-lenis-prevent id="enq-message" name="message" rows="4" placeholder="Dietary needs, theme, AV requirements, etc."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-pip="submit-enquiry">Send Enquiry</button>
+                <p class="form-note" aria-live="polite" id="enqMessage"></p>
+              </form>
+              </div>
+              <figure class="side-photo"><img data-side="enquiry" alt="A table being set for a private dinner" loading="lazy"></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section offers" id="offers" aria-labelledby="offers-title" data-pip="offers">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="offers-tag">Promotions</span>
+          <h2 class="section-title" id="offers-title" data-pip="offers-title"><span>Special</span> <span>Offers</span></h2>
+          <p class="section-lead">More reasons to stay for one more.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="offers-grid" id="offersGrid"></div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title" data-pip="gallery">
+      <div class="gallery-pin">
+      <div class="container gallery-head">
+        <div class="section-header">
+          <span class="section-tag" data-pip="gallery-tag">Moments</span>
+          <h2 class="section-title" id="gallery-title" data-pip="gallery-title"><span>Photo</span> <span>Gallery</span></h2>
+          <p class="section-lead">Scroll through the nights we remember.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="gallery-toolbar">
+          <div class="gallery-filters" role="tablist" aria-label="Gallery filters" id="galleryFilters">
+            <button role="tab" class="gallery-filter active" data-filter="all" aria-selected="true" data-pip="filter-all">All</button>
+            <button role="tab" class="gallery-filter" data-filter="interior" aria-selected="false" data-pip="filter-interior">Interior</button>
+            <button role="tab" class="gallery-filter" data-filter="food" aria-selected="false" data-pip="filter-food">Food</button>
+            <button role="tab" class="gallery-filter" data-filter="events" aria-selected="false" data-pip="filter-events">Events</button>
+            <button role="tab" class="gallery-filter" data-filter="ambience" aria-selected="false" data-pip="filter-ambience">Ambience</button>
+            <button role="tab" class="gallery-filter" data-filter="guests" aria-selected="false" data-pip="filter-guests">Guests</button>
+          </div>
+        </div>
+        </div>
+      <div class="gallery-viewport" id="galleryViewport">
+        <div class="gallery-track" id="galleryTrack" role="list" aria-label="Gallery images"></div>
+      </div>
+      <div class="gallery-progress" aria-hidden="true"><span id="galleryBar"></span></div>
+      </div>
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox" data-pip="lightbox-close">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image" data-pip="lightbox-prev">‹</button>
+        <figure class="lightbox-figure">
+          <img src="" alt="" id="lightboxImg">
+          <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image" data-pip="lightbox-next">›</button>
+        <div class="lightbox-counter" id="lightboxCounter" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-title" data-pip="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="reviews-tag">Guest Voices</span>
+          <h2 class="section-title" id="testimonials-title" data-pip="reviews-title"><span>What Our</span> <span>Guests Say</span></h2>
+          <p class="section-lead">Told by the table, not by us.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="testimonials-slider" id="testimonialsSlider" role="region" aria-label="Guest testimonials">
+          <div class="testimonials-track" id="testimonialsTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reservations" id="reservations" aria-labelledby="reservations-title" data-pip="reservations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="res-tag">Book Your Table</span>
+          <h2 class="section-title" id="reservations-title" data-pip="res-title"><span>Reserve a</span> <span>Table</span></h2>
+          <p class="section-lead">The best seat is the one with your name on it.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="split">
+        <figure class="side-photo"><img data-side="reserve" alt="Dinner table set with candles" loading="lazy"></figure>
+        <form class="reservation-form" id="reservationForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="res-name">Full Name *</label>
+              <input type="text" id="res-name" name="name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="res-phone">Phone *</label>
+              <input type="tel" id="res-phone" name="phone" required autocomplete="tel" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+              <label for="res-email">Email *</label>
+              <input type="email" id="res-email" name="email" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="res-date">Date *</label>
+              <input type="date" id="res-date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="res-time">Time *</label>
+              <select id="res-time" name="time" required>
+                <option value="">Select time</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="21:00">9:00 PM</option>
+                <option value="22:00">10:00 PM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="res-guests">Guests *</label>
+              <input type="number" id="res-guests" name="guests" min="1" max="20" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="res-requests">Special Requests</label>
+            <textarea data-lenis-prevent id="res-requests" name="requests" rows="3" placeholder="Window seat, high chair, dietary restrictions, celebration details..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-pip="submit-reservation">Confirm Reservation</button>
+          <p class="form-note" aria-live="polite" id="resMessage"></p>
+        </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title" data-pip="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="faq-tag">Questions</span>
+          <h2 class="section-title" id="faq-title" data-pip="faq-title"><span>Frequently</span> <span>Asked</span></h2>
+          <p class="section-lead">Ask now, relax later.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="split split-faq">
+          <div class="faq-list" id="faqList"></div>
+          <figure class="side-photo"><img data-side="faq" alt="Champagne glasses stacked in a tower" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title" data-pip="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-pip="contact-tag">Visit Us</span>
+          <h2 class="section-title" id="contact-title" data-pip="contact-title"><span>Find</span> <span>Us</span></h2>
+          <p class="section-lead">Follow the glow. We are the door that is open.</p>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-left">
+          <div class="contact-map" data-pip="map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.5!2d77.2167!3d28.6139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b!2sNew%20Delhi!5e0!3m2!1sen!2sin!4v1700000000000"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="CJ Lounge location - Demo location in New Delhi"
+              aria-label="Map showing CJ Lounge demo location in New Delhi">
+            </iframe>
+          </div>
+          <figure class="side-photo"><img data-side="contact" alt="Drinks on a bar overlooking the city" loading="lazy"></figure>
+          </div>
+          <div class="contact-info">
+            <div class="contact-card" data-pip="address-card">
+              <div class="contact-icon" aria-hidden="true">📍</div>
+              <div>
+                <h3>Address</h3>
+                <address>12 Sample Street, Demo City, New Delhi 110001</address>
+              </div>
+            </div>
+            <div class="contact-card" data-pip="phone-card">
+              <div class="contact-icon" aria-hidden="true">📞</div>
+              <div>
+                <h3>Phone</h3>
+                <a href="tel:+910000000000">+91 00000 00000</a>
+              </div>
+            </div>
+            <div class="contact-card" data-pip="email-card">
+              <div class="contact-icon" aria-hidden="true">✉</div>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+              </div>
+            </div>
+            <div class="contact-hours" data-pip="hours-card">
+              <h3>Opening Hours</h3>
+              <dl class="hours-list">
+                <div><dt>Monday – Thursday</dt><dd>12:00 PM – 11:00 PM</dd></div>
+                <div><dt>Friday – Saturday</dt><dd>12:00 PM – 1:00 AM</dd></div>
+                <div><dt>Sunday</dt><dd>12:00 PM – 10:00 PM</dd></div>
+              </dl>
+            </div>
+            <a href="https://maps.google.com/?q=12+Sample+Street+Demo+City+New+Delhi" target="_blank" rel="noopener" class="btn btn-primary btn-full" data-pip="directions-btn">Get Directions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer" data-pip="footer">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Sip slow</span><i>✦</i><span>Stay late</span><i>✦</i><span>Dine bright</span><i>✦</i><span>Dance a little</span><i>✦</i>
+        <span>Sip slow</span><i>✦</i><span>Stay late</span><i>✦</i><span>Dine bright</span><i>✦</i><span>Dance a little</span><i>✦</i>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-cta">
+        <p class="footer-script">Come for one,</p>
+        <h2>stay for the evening.</h2>
+        <div class="footer-cta-actions">
+          <a href="#reservations" class="btn btn-primary btn-lg" data-pip="ft-book">Book a Table</a>
+          <a href="#private-dining" class="btn btn-outline btn-lg" data-pip="ft-enquire">Plan a Party</a>
+        </div>
+      </div>
+      <div class="footer-hours">
+        <div><span>Monday – Thursday</span><strong>12 PM – 11 PM</strong></div>
+        <div><span>Friday – Saturday</span><strong>12 PM – 1 AM</strong></div>
+        <div><span>Sunday</span><strong>12 PM – 10 PM</strong></div>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand" data-pip="footer-logo">
+          <a href="#" class="logo" aria-label="CJ Lounge Home">
+            <span class="logo-mark">CJ</span>
+            <span class="logo-text">Lounge</span>
+          </a>
+          <p class="footer-tagline">Where evenings linger</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="#" class="social-link" aria-label="Instagram" data-pip="social-ig"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.5" fill="currentColor"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook" data-pip="social-fb"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="currentColor"/></svg></a>
+            <a href="#" class="social-link" aria-label="Twitter" data-pip="social-tw"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-nav-col">
+            <h4>Experience</h4>
+            <ul>
+              <li><a href="#about" data-pip="ft-about">About Us</a></li>
+              <li><a href="#menu" data-pip="ft-menu">Menu</a></li>
+              <li><a href="#events" data-pip="ft-events">Events</a></li>
+              <li><a href="#private-dining" data-pip="ft-private">Private Dining</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>Offers & More</h4>
+            <ul>
+              <li><a href="#offers" data-pip="ft-offers">Special Offers</a></li>
+              <li><a href="#gallery" data-pip="ft-gallery">Gallery</a></li>
+              <li><a href="#testimonials" data-pip="ft-reviews">Reviews</a></li>
+              <li><a href="#faq" data-pip="ft-faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4>Reservations</h4>
+            <ul>
+              <li><a href="#reservations" data-pip="ft-book">Book a Table</a></li>
+              <li><a href="#private-dining" data-pip="ft-enquire">Event Enquiry</a></li>
+              <li><a href="#contact" data-pip="ft-contact">Find Us</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="footer-contact" data-pip="footer-contact">
+          <h4>Contact</h4>
+          <address class="footer-address">
+            12 Sample Street<br>
+            Demo City, New Delhi 110001
+          </address>
+          <a href="tel:+910000000000" class="footer-phone">+91 00000 00000</a>
+          <a href="mailto:hello@example.com" class="footer-email">hello@example.com</a>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">CJ Lounge</p>
+      <div class="footer-bottom">
+        <p class="copyright" data-pip="copyright">© 2026 CJ Lounge. All rights reserved.</p>
+        <p class="demo-note" data-pip="demo-note">Demo website with sample content</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="media.js"></script>
+  <script src="pip-messages.js"></script>
+  <script src="effects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
